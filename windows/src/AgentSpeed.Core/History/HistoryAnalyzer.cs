@@ -378,7 +378,7 @@ internal sealed partial class HistoryAnalyzer
             }
 
             yield return (family, path);
-            if (family == RootFamily.Codex && locations.CodexArchiveRoot is { Length: > 0 } archive)
+            if (family == RootFamily.Codex && SourceLocations.CodexArchiveRootOf(path) is { Length: > 0 } archive)
             {
                 yield return (family, archive);
             }

@@ -24,6 +24,12 @@
                 <Button Content="{loc:Loc settings.sources.reset}" Command="{Binding ResetCodexCommand}" Margin="8,0,0,0" MinWidth="72" />
             </StackPanel>
         </controls:SettingsCard>
+        <controls:SettingsCard Header="{loc:Loc win.settings.sources.codexExtra}" Icon="&#xE8B7;" Description="{Binding CodexExtraPath}">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="{loc:Loc settings.sources.change}" Command="{Binding ChangeCodexExtraCommand}" MinWidth="88" />
+                <Button Content="{loc:Loc settings.sources.reset}" Command="{Binding ResetCodexExtraCommand}" Margin="8,0,0,0" MinWidth="72" />
+            </StackPanel>
+        </controls:SettingsCard>
         <controls:SettingsCard Header="{loc:Loc win.settings.sources.claude}" Icon="&#xE8B7;" Description="{Binding ClaudePath}">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="{Binding ClaudeStatus}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="0,0,12,0" TextWrapping="NoWrap" />

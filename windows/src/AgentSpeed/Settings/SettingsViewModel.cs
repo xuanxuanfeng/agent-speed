@@ -142,6 +142,9 @@ internal sealed class SettingsViewModel : ObservableObject
 
         PreviewCommand = new RelayCommand(StartPreview, () => !_preview.IsRunning);
         ChangeCodexCommand = new RelayCommand(() => ChangeFolder(CodexPath, (s, path) => s with { CodexRoot = path }));
+        ChangeCodexExtraCommand = new RelayCommand(() => ChangeFolder(S.CodexExtraRoot ?? CodexPath, (s, path) => s with { CodexExtraRoot = path }));
+        ResetCodexExtraCommand = new RelayCommand(() => _settings.Update(s => s with { CodexExtraRoot = null }),
+            () => _settings.Current.CodexExtraRoot is not null);
         ChangeClaudeCommand = new RelayCommand(() => ChangeFolder(ClaudePath, (s, path) => s with { ClaudeRoot = path }));
         ChangeDshCommand = new RelayCommand(() => ChangeFolder(DshPath, (s, path) => s with { DshRoot = path }));
         ResetCodexCommand = new RelayCommand(() => _settings.Update(s => s with { CodexRoot = null }), () => _settings.Current.CodexRoot is not null);
@@ -278,6 +281,10 @@ internal sealed class SettingsViewModel : ObservableObject
 
 
     public RelayCommand ChangeCodexCommand { get; }
+
+    public RelayCommand ChangeCodexExtraCommand { get; }
+
+    public RelayCommand ResetCodexExtraCommand { get; }
 
     public RelayCommand ChangeClaudeCommand { get; }
 
@@ -427,6 +434,12 @@ internal sealed class SettingsViewModel : ObservableObject
         set => Apply(s => s with { BarShowUnit = value });
     }
 
+    public bool BarSystemUsage
+    {
+        get => S.BarSystemUsage;
+        set => Apply(s => s with { BarSystemUsage = value });
+    }
+
     public string TaskbarStatus => _taskbarPresence switch
     {
         TaskbarPresence.Floating => _loc["win.settings.taskbar.floating"],
@@ -478,6 +491,8 @@ internal sealed class SettingsViewModel : ObservableObject
     public string PreviewButtonText => _preview.IsRunning ? _loc["settings.effects.previewing"] : _loc["settings.effects.preview"];
 
     public string CodexPath => S.CodexRoot ?? LiveMonitor.DefaultCodexRoot;
+
+    public string CodexExtraPath => S.CodexExtraRoot ?? _loc["win.settings.sources.codexExtraHint"];
 
     public string ClaudePath => S.ClaudeRoot ?? LiveMonitor.DefaultClaudeRoot;
 

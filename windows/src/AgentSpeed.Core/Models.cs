@@ -219,6 +219,7 @@ public abstract record SpeedEvent
 }
 
 /// <param name="CodexRoot">Null uses the default Codex sessions folder.</param>
+/// <param name="CodexExtraRoot">Optional second sessions folder for a separately configured Codex client.</param>
 /// <param name="ClaudeRoot">Null uses the default Claude projects folder (shared by Claude Code and Claude Desktop).</param>
 /// <param name="DshRoot">Null uses the default DeepSeek Harness sessions folder.</param>
 /// <param name="OpenCodeRoot">Null uses the default OpenCode data folder (the one that contains opencode.db).</param>
@@ -240,7 +241,8 @@ public sealed record MonitorConfiguration(
     string? WorkBuddyAiRoot = null,
     string? ZCodeRoot = null,
     string? KimiRoot = null,
-    string? GrokBuildRoot = null)
+    string? GrokBuildRoot = null,
+    string? CodexExtraRoot = null)
 {
     public static MonitorConfiguration Default { get; } =
         new(new HashSet<SourceKind>(Enum.GetValues<SourceKind>()));
@@ -249,6 +251,7 @@ public sealed record MonitorConfiguration(
         other is not null
         && EnabledSources.SetEquals(other.EnabledSources)
         && CodexRoot == other.CodexRoot
+        && CodexExtraRoot == other.CodexExtraRoot
         && ClaudeRoot == other.ClaudeRoot
         && DshRoot == other.DshRoot
         && OpenCodeRoot == other.OpenCodeRoot
@@ -264,5 +267,5 @@ public sealed record MonitorConfiguration(
     public override int GetHashCode() => HashCode.Combine(
         HashCode.Combine(EnabledSources.Count, CodexRoot, ClaudeRoot, DshRoot, OpenCodeRoot, GeminiRoot, OmpRoot, AntigravityRoot),
         WorkBuddyRoot,
-        WorkBuddyAiRoot, ZCodeRoot, KimiRoot, GrokBuildRoot);
+        WorkBuddyAiRoot, ZCodeRoot, KimiRoot, GrokBuildRoot, CodexExtraRoot);
 }

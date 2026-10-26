@@ -41,6 +41,7 @@ public static class SettingsSerializer
             w.WriteString("mode", s.BarMode.ToString());
             w.WriteBoolean("coloredGlyph", s.BarColoredGlyph);
             w.WriteBoolean("showUnit", s.BarShowUnit);
+            w.WriteBoolean("systemUsage", s.BarSystemUsage);
             w.WriteBoolean("secondary", s.BarSecondary);
             w.WriteEndObject();
 
@@ -96,6 +97,7 @@ public static class SettingsSerializer
             w.WriteBoolean("kimi", s.KimiEnabled);
             w.WriteBoolean("grokBuild", s.GrokBuildEnabled);
             WriteNullableString(w, "codexRoot", s.CodexRoot);
+            WriteNullableString(w, "codexExtraRoot", s.CodexExtraRoot);
             WriteNullableString(w, "claudeRoot", s.ClaudeRoot);
             WriteNullableString(w, "dshRoot", s.DshRoot);
             WriteNullableString(w, "opencodeRoot", s.OpenCodeRoot);
@@ -223,6 +225,7 @@ public static class SettingsSerializer
             BarMode = ReadEnum(taskbar, "mode", d.BarMode),
             BarColoredGlyph = ReadBool(taskbar, "coloredGlyph", d.BarColoredGlyph),
             BarShowUnit = ReadBool(taskbar, "showUnit", d.BarShowUnit),
+            BarSystemUsage = ReadBool(taskbar, "systemUsage", d.BarSystemUsage),
             BarSecondary = ReadBool(taskbar, "secondary", d.BarSecondary),
             ShowOrb = ReadBool(orb, "show", d.ShowOrb),
             ShowOrbs = ReadBool(root, "showOrbs", ReadBool(orb, "show", d.ShowOrb)),
@@ -251,6 +254,7 @@ public static class SettingsSerializer
             KimiEnabled = ReadBool(sources, "kimi", d.KimiEnabled),
             GrokBuildEnabled = ReadBool(sources, "grokBuild", d.GrokBuildEnabled),
             CodexRoot = ReadString(sources, "codexRoot"),
+            CodexExtraRoot = ReadString(sources, "codexExtraRoot"),
             ClaudeRoot = ReadString(sources, "claudeRoot"),
             DshRoot = ReadString(sources, "dshRoot"),
             OpenCodeRoot = ReadString(sources, "opencodeRoot"),

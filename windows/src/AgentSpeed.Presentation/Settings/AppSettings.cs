@@ -100,6 +100,8 @@ public sealed record AppSettings
 
     public bool BarShowUnit { get; init; } = true;
 
+    public bool BarSystemUsage { get; init; }
+
     /// <summary>
     /// The taskbar's second value (DESIGN 3): with <see cref="CostSettings.LiveUnit"/> tokens, the live money rate after
     /// the value (the live value choice <c>settings.liveUnit.both</c>). Off by default; hidden in glyph-only mode.
@@ -165,6 +167,8 @@ public sealed record AppSettings
 
     /// <summary>Null uses the default Codex sessions folder.</summary>
     public string? CodexRoot { get; init; }
+
+    public string? CodexExtraRoot { get; init; }
 
     /// <summary>Null uses the default Claude projects folder.</summary>
     public string? ClaudeRoot { get; init; }
@@ -299,7 +303,7 @@ public sealed record AppSettings
         var enabled = Enum.GetValues<SourceKind>().Where(IsSourceEnabled).ToHashSet();
         return new MonitorConfiguration(enabled, CodexRoot, ClaudeRoot, DshRoot, OpenCodeRoot, GeminiRoot, OmpRoot, AntigravityRoot,
             WorkBuddyRoot: WorkBuddyRoot, WorkBuddyAiRoot: WorkBuddyAiRoot,
-            ZCodeRoot: ZCodeRoot, KimiRoot: KimiRoot, GrokBuildRoot: GrokBuildRoot);
+            ZCodeRoot: ZCodeRoot, KimiRoot: KimiRoot, GrokBuildRoot: GrokBuildRoot, CodexExtraRoot: CodexExtraRoot);
     }
 
     /// <summary>The master switch; turning it on while every orb is individually hidden makes them all visible.</summary>
@@ -337,6 +341,7 @@ public sealed record AppSettings
         OrbOpacity = double.IsFinite(OrbOpacity) ? Math.Clamp(OrbOpacity, MinOrbOpacity, MaxOrbOpacity) : MaxOrbOpacity,
         Effects = Enum.IsDefined(Effects) ? Effects : EffectsIntensity.Standard,
         CodexRoot = CleanPath(CodexRoot),
+        CodexExtraRoot = CleanPath(CodexExtraRoot),
         ClaudeRoot = CleanPath(ClaudeRoot),
         DshRoot = CleanPath(DshRoot),
         OpenCodeRoot = CleanPath(OpenCodeRoot),

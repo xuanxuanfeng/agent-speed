@@ -19,7 +19,8 @@ internal sealed record SourceLocations(
     string WorkBuddyAiRoot = "",
     string ZCodeRoot = "",
     string KimiRoot = "",
-    string GrokBuildRoot = "")
+    string GrokBuildRoot = "",
+    string CodexExtraRoot = "")
 {
     public static SourceLocations Resolve(MonitorConfiguration configuration) => new(
         Normalize(configuration.CodexRoot ?? LiveMonitor.DefaultCodexRoot),
@@ -34,17 +35,15 @@ internal sealed record SourceLocations(
         WorkBuddyAiRoot: WorkBuddyRootOf(configuration.WorkBuddyAiRoot ?? LiveMonitor.DefaultWorkBuddyAiFolder),
         ZCodeRoot: Normalize(configuration.ZCodeRoot ?? LiveMonitor.DefaultZCodeRoot),
         KimiRoot: Normalize(Harnesses.HarnessPaths.SessionsOf(configuration.KimiRoot ?? LiveMonitor.DefaultKimiRoot)),
-        GrokBuildRoot: Normalize(Harnesses.HarnessPaths.SessionsOf(configuration.GrokBuildRoot ?? LiveMonitor.DefaultGrokBuildRoot)));
+        GrokBuildRoot: Normalize(Harnesses.HarnessPaths.SessionsOf(configuration.GrokBuildRoot ?? LiveMonitor.DefaultGrokBuildRoot)),
+        CodexExtraRoot: Normalize(configuration.CodexExtraRoot));
 
     /// <summary>Codex <c>archived_sessions</c>, the sibling of the sessions root (METRICS 8).</summary>
-    public string CodexArchiveRoot
+    public static string CodexArchiveRootOf(string root)
     {
-        get
-        {
-            var trimmed = Path.TrimEndingDirectorySeparator(CodexRoot);
-            var parent = trimmed.Length > 0 ? Path.GetDirectoryName(trimmed) : null;
-            return string.IsNullOrEmpty(parent) ? string.Empty : Path.Combine(parent, "archived_sessions");
-        }
+        var trimmed = Path.TrimEndingDirectorySeparator(root);
+        var parent = trimmed.Length > 0 ? Path.GetDirectoryName(trimmed) : null;
+        return string.IsNullOrEmpty(parent) ? string.Empty : Path.Combine(parent, "archived_sessions");
     }
 
     /// <summary>
@@ -54,6 +53,11 @@ internal sealed record SourceLocations(
     public IEnumerable<(RootFamily Family, string Path)> FileRoots()
     {
         yield return (RootFamily.Codex, CodexRoot);
+        foreach (var root in Distinct([CodexRoot, CodexExtraRoot]).Skip(CodexRoot.Length > 0 ? 1 : 0))
+        {
+            yield return (RootFamily.Codex, root);
+        }
+
         yield return (RootFamily.Claude, ClaudeRoot);
         yield return (RootFamily.DeepSeek, DshRoot);
         foreach (var root in GeminiRoots)
